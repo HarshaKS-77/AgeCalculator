@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgeCalculator</title>
+
+    <!-- bootsrap css  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background-color: rgba(209, 157, 165, 0.351);
+        }
+
+        .card {
+            background-color: rgba(246, 130, 149, 0.203);
+            box-shadow: 2px 2px 4px rgba(87, 62, 66, 0.574);
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <div class="container p-5 d-flex text-center justify-content-center">
+            <div class="card " style="width: 30rem;">
+                <div class="card-body">
+                    <h3 class="card-title p-5">Advanced age calculator</h3>
+                    <ul class="card-text">
+                        <li style="list-style: none;" class=" p-1"><input type="text" style="width: 300px;" id="name"
+                                placeholder="enter your name"></li>
+                        <li style="list-style: none;" class=" p-1"><input type="date" style="width: 300px;" id="dob"
+                                placeholder="enter your date of birth"></li>
+                    </ul>
+                    <button onclick="calculateAge()" class="btn btn-outline-success fw-bold my-3">Calculate Age</button>
+                    <div id="output">
+
+                    </div>
+                    <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript  -->
+
+    <script>
+        function calculateAge() {
+
+
+            let name = document.getElementById('name').value;
+            console.log(name);
+
+            // calculate age
+            let dob = new Date(document.getElementById('dob').value)
+            console.log(dob);
+
+            let today = new Date();
+            if (name == '') {
+                alert('Please enter your name')
+            } else {
+                if (dob.getFullYear() <= today.getFullYear()) {
+                    // console.log(true);
+                    let age = today.getFullYear() - dob.getFullYear();
+                    console.log(age);
+
+                    // find upcoming birthday
+                    if (dob.getMonth() > today.getMonth()) {
+                        // birthday not passed
+                        let upcomingBirthday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate())
+                        let diffMs = upcomingBirthday - today; // diffrence in milliseconds
+                        let reminingDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)) // convert the diffrence from milliseconds to days
+                        console.log(upcomingBirthday);
+                        console.log(reminingDays);
+                        nextBirthday = `🎂 Your up coming birthday on <span style="color:green; font-weight:500; font-size:20px;">${upcomingBirthday.toDateString()}</span> <br> <span style="color:red; fond-weight:900; font-size:20px;"> ⏳ ${reminingDays}</span> days remining.<br> Addvance Happy Birthday To You ${name}`
+
+                    }
+                    else {
+                        // birthday passed
+                        let upcomingBirthday = new Date(today.getFullYear() + 1, dob.getMonth(), dob.getDate())
+                        // console.log(upcomingBirthday);
+                        let diffMs = upcomingBirthday - today; // diffrence in milliseconds
+                        let reminingDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)) // convert the diffrence from milliseconds to days
+                        console.log(upcomingBirthday);
+                        console.log(reminingDays);
+                        nextBirthday = `🙃🫠 oopz! you missed your birthday this year <br>
+                🎂 Your up coming birthday on <span style="color:green; font-weight:500; font-size:20px;">${upcomingBirthday.toDateString()}</span> <br>
+                <span style="color:red; fond-weight:900; font-size:20px;"> ⏳ ${reminingDays}</span> days remining.`
+
+                    }
+
+                    //output 
+                    output.innerHTML = `
+            <p>👋 Hi <span style="color:darkblue; font-size:20px">${name}</span>.</p>
+            <p> 🎉 You are ${age} years old.</p>
+            <p>${nextBirthday}</p> `
+                }
+                else {
+                    output.innerHTML = `
+            <p>👋 Hi <span style="color:darkblue; font-size:20px">${name}</span>.</p>
+            <p style="color:red;"> You enter invalid Birth Date.</p> `
+
+                }
+
+            }
+
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
